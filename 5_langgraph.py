@@ -1,5 +1,5 @@
 # pip install -U langgraph langchain-openai pydantic python-dotenv langsmith
-
+import os
 import operator
 from typing import TypedDict, Annotated, List
 
@@ -10,6 +10,7 @@ from langsmith import traceable
 from langchain_openai import ChatOpenAI
 from langgraph.graph import StateGraph, START, END
 
+os.environ["LANGSMITH_PROJECT"] = "langsmith-demo"
 # ---------- Setup ----------
 load_dotenv()
 model = ChatOpenAI(model="gpt-4o-mini", temperature=0)

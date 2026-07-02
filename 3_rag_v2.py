@@ -48,7 +48,7 @@ def build_vectorstore(splits):
 @traceable(name="setup_pipeline")
 def setup_pipeline(pdf_path: str):
     docs = load_pdf(pdf_path)
-    splits = split_documents(docs)
+    splits = split_documents(docs)  
     vs = build_vectorstore(splits)
     return vs
 
